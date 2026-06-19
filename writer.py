@@ -9,6 +9,8 @@ import shutil
 import sys
 import time
 
+from config import MIN_FILES_BEFORE_CHECK, SPEED_DROP_RATIO, SPEED_DROP_WINDOW
+
 VERSION = "3.0"
 
 # ------------------------------------------------------------------------------
@@ -162,10 +164,9 @@ def verify_test_file(
 # ------------------------------------------------------------------------------
 # Fake-card / speed-cliff heuristic
 # ------------------------------------------------------------------------------
-
-SPEED_DROP_RATIO       = 0.40   # flag when speed falls below 40% of peak
-SPEED_DROP_WINDOW      = 3      # consecutive slow files needed to trigger
-MIN_FILES_BEFORE_CHECK = 4      # skip early files (cold-start variance)
+# SPEED_DROP_RATIO, SPEED_DROP_WINDOW, MIN_FILES_BEFORE_CHECK are imported
+# from config.py at the top of this file, kept in one place so writer.py
+# and any future tooling agree on what counts as a suspicious speed cliff.
 
 
 def check_for_fake(
